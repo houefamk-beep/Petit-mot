@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ec">
+  <title>Petit Mot — mots croisés tout doux</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="brand">petit<span>mot</span> <small style="font:500 12px 'DM Sans';color:var(--muted)">✿</small></div>
+      <div class="top-right">
+        <button class="iconbtn" id="sound" title="Activer/couper le son">♪</button>
+        <button class="iconbtn" id="vibrate" title="Activer/couper les vibrations">〰</button>
+        <button class="iconbtn" id="appearance" title="Mode clair ou sombre">☾</button>
+        <span class="pill" id="profileBadge">🐱 Mia</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="main">
+        <section class="card welcome">
+          <div>
+            <div class="eyebrow">Ton petit rendez-vous du jour</div>
+            <h1 id="greeting">Bonjour, Mia !</h1>
+            <p>Quelques mots, un esprit léger. Prends ton temps 🌿</p>
+          </div>
+          <div class="mascot pet-display">
+            <span id="bigAnimal">🐱</span>
+            <span id="petAccessory" class="pet-accessory"></span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="cardhead">
+            <div>
+              <div class="eyebrow">Ton objectif du jour</div>
+              <h2>Un peu chaque jour</h2>
+            </div>
+            <span class="small" id="goalText">0 / 5 mots</span>
+          </div>
+          <div class="progressline"><span id="progress"></span></div>
+          <div class="small" id="progressNote">Trouve des mots pour faire grandir ta progression ✨</div>
+        </section>
+
+        <section class="card daily-card">
+          <div>
+            <div class="eyebrow">Défi du jour</div>
+            <h2 style="font:600 19px Fraunces;margin:4px 0 6px">Une grille spéciale à tenter aujourd’hui</h2>
+            <div class="small">Termine-la pour gagner une graine. Disponible une fois par jour.</div>
+          </div>
+          <button class="primary" id="dailyChallenge">Jouer le défi · 🌱 <span id="seedCount">0</span></button>
+        </section>
+
+        <section class="card">
+          <div class="gamehead">
+            <div>
+              <div class="eyebrow" id="gameEyebrow" data-fr="À toi de jouer" data-en="Let’s play">À toi de jouer</div>
+              <h2 id="gridTitle" style="font:600 21px Fraunces;margin:3px 0 0" data-fr="Ta grille de mots" data-en="Your crossword">Ta grille de mots</h2>
+            </div>
+            <div class="controls">
+              <select class="select" id="language">
+                <option value="en">EN · English</option>
+                <option value="fr">FR · Français</option>
+              </select>
+              <select class="select" id="category">
+                <option value="all" data-fr="Tous les domaines" data-en="All topics">Tous les domaines</option>
+                <option value="animals" data-fr="Animaux" data-en="Animals">Animaux</option>
+                <option value="food" data-fr="Cuisine et fruits" data-en="Food and fruit">Cuisine et fruits</option>
+                <option value="geography" data-fr="Géographie facile" data-en="Easy geography">Géographie facile</option>
+                <option value="home" data-fr="Maison et objets" data-en="Home and objects">Maison et objets</option>
+                <option value="family" data-fr="Famille" data-en="Family">Famille</option>
+                <option value="body" data-fr="Corps humain" data-en="Human body">Corps humain</option>
+                <option value="weather" data-fr="Nature et météo" data-en="Nature and weather">Nature et météo</option>
+                <option value="sport" data-fr="Sport" data-en="Sports">Sport</option>
+                <option value="colors" data-fr="Couleurs" data-en="Colors">Couleurs</option>
+              </select>
+              <select class="select" id="mode">
+                <option value="relax" data-fr="Détente" data-en="Relax">Détente</option>
+                <option value="challenge" data-fr="Défi" data-en="Challenge">Défi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="small" id="gridInstructions" style="margin:10px 0 17px"
+               data-fr="Les cases vertes montrent où écrire. Commence par le mot 1 : le jeu indiquera le suivant automatiquement. Les mots changent à chaque nouvelle grille."
+               data-en="The green squares show where to type. Start with word 1; the next word will be highlighted automatically. Words change with each new puzzle.">
+            Les cases vertes montrent où écrire. Commence par le mot 1 : le jeu indiquera le suivant automatiquement. Les mots changent à chaque nouvelle grille.
+          </div>
+
+          <div class="gridwrap">
+            <div class="board" id="board"></div>
+            <div class="clues">
+              <h3 id="clueHeading" data-fr="Horizontalement" data-en="Across">Horizontalement</h3>
+              <div id="clues"></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="softbtn" id="check" data-fr="Vérifier la grille" data-en="Check the grid">Vérifier la grille</button>
+            <button class="softbtn" id="hint" data-fr="Révéler une lettre · −2 pts" data-en="Reveal a letter · −2 pts">Révéler une lettre · −2 pts</button>
+            <button class="softbtn" id="reset" data-fr="Nouvelle grille" data-en="New grid">Nouvelle grille</button>
+            <span style="margin-left:auto;align-self:center;font-size:13px;color:var(--muted)">
+              <span id="scoreLabel" data-fr="Score :" data-en="Score:">Score :</span>
+              <b id="score">0</b>
+            </span>
+          </div>
+
+          <div id="wordNotice" class="notice hidden" style="margin-top:15px"></div>
+          <div id="winPanel" class="win-panel hidden" style="margin-top:14px">
+            <div class="win-title">🎉 Grille terminée !</div>
+            <p class="small">Bravo, tu as trouvé tous les mots. Tu veux continuer ?</p>
+            <div class="actions">
+              <button class="primary" id="nextPuzzle">Grille suivante</button>
+              <button class="softbtn" id="laterPuzzle">Plus tard</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer">Une pause douce pour les mots et l’esprit 🍃</div>
+      </main>
+
+      <aside class="side">
+        <section class="card">
+          <div class="cardhead">
+            <h2>Mon petit profil</h2><span>✎</span>
+          </div>
+          <label class="small">Ton prénom</label>
+          <input id="name" class="select" maxlength="16" value="Mia" style="width:100%;margin:6px 0 14px">
+          <div class="small" style="margin-bottom:8px">Choisis ton compagnon</div>
+          <div class="animalgrid" id="animals"></div>
+          <div class="small" style="margin:15px 0 8px">Ton univers préféré</div>
+          <div class="animalgrid" id="themes"></div>
+          <div class="shop-head">
+            <div class="small">🌱 Graines : <b id="profileSeeds">0</b></div>
+            <h3>Boutique des animaux</h3>
+          </div>
+          <div id="petShop" class="shop-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="cardhead"><h2>Mon compte</h2></div>
+          <div id="authStatus" class="small">Mode invité · sauvegarde sur cet appareil</div>
+          <label class="small" for="authEmail">Adresse e-mail</label>
+          <input class="select auth-input" id="authEmail" type="email" autocomplete="email" placeholder="toi@exemple.com">
+          <label class="small" for="authPassword">Mot de passe</label>
+          <input class="select auth-input" id="authPassword" type="password" autocomplete="new-password" placeholder="6 caractères minimum">
+          <div class="actions auth-actions">
+            <button class="softbtn" id="emailSignup">Créer un compte</button>
+            <button class="softbtn" id="emailLogin">Se connecter</button>
+          </div>
+          <button class="google-button" id="googleLogin">Continuer avec Google</button>
+          <button class="text-button hidden" id="logout">Se déconnecter</button>
+          <p class="saved">L’inscription demande ton pseudo dans « Mon petit profil ».</p>
+        </section>
+
+        <section class="card">
+          <div class="cardhead">
+            <h2>Mon carnet</h2><span class="small" id="bookCount">0 mot</span>
+          </div>
+          <div id="book"></div>
+          <button class="softbtn" id="review" style="margin-top:10px">Réviser mes mots</button>
+        </section>
+
+        <section class="card">
+          <div class="cardhead"><h2>Mes petits progrès</h2><span>🌱</span></div>
+          <div class="stats">
+            <div class="stat"><b id="statWords">0</b><span>mots appris</span></div>
+            <div class="stat"><b id="statPuzzles">0</b><span>grilles finies</span></div>
+            <div class="stat"><b id="statDays">1</b><span>jour de jeu</span></div>
+          </div>
+          <div class="small" style="margin-top:12px">Les aides coûtent des points en mode Défi. En Détente, joue sans pression.</div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div id="reviewModal" class="review-modal hidden">
+    <div class="review-box">
+      <button class="close-review" id="closeReview" aria-label="Fermer">×</button>
+      <div class="eyebrow">Révision du carnet</div>
+      <h2 id="reviewWord" class="review-word"></h2>
+      <p id="reviewHint" class="small">Essaie de retrouver sa traduction.</p>
+      <div id="reviewAnswer" class="review-answer hidden"></div>
+      <div class="actions">
+        <button class="softbtn" id="showAnswer">Voir la réponse</button>
+        <button class="primary" id="nextReview">Autre mot</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
